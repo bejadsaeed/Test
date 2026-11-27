@@ -43,8 +43,8 @@ with sync_playwright() as p:
     pg.goto((R/"dist/single/index.html").as_uri()); pg.clock.run_for(600)
 
     # ---------- home + audio ----------
-    ok("home shows 3 game cards", pg.locator(".gcard2").count() == 3 and [pg.locator(".gcard2 b").nth(i).inner_text() for i in range(3)] == ["المزاد", "القنبلة", "أهل القرية"])
-    ok("each card has play + info buttons", pg.locator('.gcard2 [data-a="play"]').count() == 3 and pg.locator('.gcard2 [data-a="howto"]').count() == 3)
+    ok("home shows 5 game cards (old 3 first)", pg.locator(".gcard2").count() == 5 and [pg.locator(".gcard2 b").nth(i).inner_text() for i in range(5)] == ["المزاد", "القنبلة", "أهل القرية", "مين الكداب؟", "الممنوع من الكلام"])
+    ok("each card has play + info buttons", pg.locator('.gcard2 [data-a="play"]').count() == 5 and pg.locator('.gcard2 [data-a="howto"]').count() == 5)
     ok("no audio context before first tap", au(pg)["state"] == "none" and not au(pg)["unlocked"])
     shot(pg, "20-home")
     for g, n in (("auction", 4), ("bomb", 4), ("village", 4)):

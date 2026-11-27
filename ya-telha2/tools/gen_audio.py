@@ -148,6 +148,19 @@ def mystery(b):                                   # 80 bpm, 16 beats = 12 s : Am
         b.add(at, bell(N(s), 1.4, 0.5), 0.07)
 loop("mystery", 12.0, mystery)
 
+# ---------- v1.2: taboo / liar ----------
+b = Buf(0.6); b.add(0, tri(880, 0.12) * ar(0.12, 0.004, 0.05), 0.7); b.add(0.1, (tri(1318.5, 0.42) + 0.5 * np.sin(2*np.pi*2637*T(0.42))) * dec(0.42, 0.14), 0.7)
+save("correct", norm(reverb(b.x, 0.15, 0.5, 0.3), 0.85))
+d = 0.6; bz = signal.square(2*np.pi*110*T(d)) + 0.7*signal.square(2*np.pi*116.5*T(d)) + 0.4*signal.sawtooth(2*np.pi*220*T(d))
+save("buzz", norm(filt(bz, "low", 2400) * ar(d, 0.005, 0.06), 0.8))
+save("beep", norm(np.sin(2*np.pi*880*T(0.16)) * ar(0.16, 0.004, 0.05) + 0.3*np.sin(2*np.pi*1760*T(0.16)) * dec(0.16, 0.04), 0.7))
+b = Buf(0.7); b.add(0, (np.sin(2*np.pi*1320*T(0.5)) + 0.4*np.sin(2*np.pi*2640*T(0.5))) * ar(0.5, 0.004, 0.2), 0.8); b.add(0, filt(noise(0.3), "high", 4000) * dec(0.3, 0.08), 0.25)
+save("go", norm(b.x, 0.8))
+b = Buf(1.6)
+for i in range(3): b.add(i * 0.32, (signal.square(2*np.pi*660*T(0.22)) * 0.6 + np.sin(2*np.pi*660*T(0.22))) * ar(0.22, 0.004, 0.05), 0.5)
+b.add(0.96, filt(signal.square(2*np.pi*330*T(0.6)) + signal.square(2*np.pi*331.5*T(0.6)), "low", 2000) * ar(0.6, 0.005, 0.2), 0.6)
+save("timeup", norm(b.x, 0.85))
+
 (OUT / "meta.json").write_text(json.dumps(META))
 for f in sorted(OUT.glob("*.mp3")): print(f"{f.name:20s} {f.stat().st_size:7d}")
 print("total", sum(f.stat().st_size for f in OUT.glob('*.mp3')))

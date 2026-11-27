@@ -20,7 +20,7 @@ try:
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
     pg.goto(URL); pg.wait_for_function("window.__ytm && __ytm.screen()==='home'")
     ok("detected as iPhone", pg.evaluate("__ytm.ios") is True and pg.evaluate("__ytm.standalone") is False)
-    ok("3 games on home", pg.locator(".gcard2").count() == 3)
+    ok("5 games on home", pg.locator(".gcard2").count() == 5)
     ok("'Add to Home Screen' hint shown in the browser", pg.locator(".a2hs").count() == 1)
     head = pg.evaluate("document.head.innerHTML")
     ok("iOS web-app meta tags", all(k in head for k in ["apple-mobile-web-app-capable", "black-translucent", "apple-touch-icon", "viewport-fit=cover", 'rel="manifest"']))
@@ -53,7 +53,7 @@ try:
     ok("players + settings restored from IndexedDB after localStorage loss", pg.evaluate("__ytm.state.bomb.time") == 20 and pg.evaluate("__ytm.state.bomb.mode") == "cinematic")
     # offline
     ctx.set_offline(True); srv.terminate(); srv.wait(); pg.reload(); pg.wait_for_function("window.__ytm && __ytm.screen()==='home'", timeout=8000)
-    ok("opens offline from the service-worker cache", pg.locator(".gcard2").count() == 3)
+    ok("opens offline from the service-worker cache", pg.locator(".gcard2").count() == 5)
     ok("fonts available offline", pg.evaluate("document.fonts.ready.then(()=>document.fonts.check('20px Lalezar','يا'))"))
     T(pg, "play", "village"); T(pg, "toSettings"); T(pg, "v_start")
     pg.wait_for_function("__ytm.audio.debug().music==='mystery'", timeout=10000); ok("village + music work offline", scr(pg) == "v_pass")
