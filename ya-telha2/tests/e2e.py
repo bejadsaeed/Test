@@ -66,7 +66,7 @@ with sync_playwright() as p:
     pg.clock.run_for(500); pg.screenshot(path=str(SHOT/"04-players.png"))
     A(pg, "toSettings"); A(pg, "rounds", "1"); A(pg, "rounds", "-1"); A(pg, "timer", "45"); A(pg, "timer", "30")
     A(pg, "cat", "names"); A(pg, "cat", "names")
-    ok("defaults: 5 rounds / 30s / 8 cats", pg.evaluate("JSON.stringify(__ytm.state.settings.rounds+'-'+__ytm.state.settings.timer+'-'+__ytm.state.settings.cats.length)") == '"5-30-8"')
+    ok("defaults: 5 rounds / 30s / 9 cats", pg.evaluate("JSON.stringify(__ytm.state.settings.rounds+'-'+__ytm.state.settings.timer+'-'+__ytm.state.settings.cats.length)") == '"5-30-9"')
     pg.clock.run_for(500); pg.screenshot(path=str(SHOT/"05-settings.png"))
     pg.evaluate("window.__forceWasta=false"); A(pg, "start"); ok("match started", scr(pg) == "intro"); pg.clock.run_for(500); pg.screenshot(path=str(SHOT/"06-intro.png"))
     ids = pg.evaluate("__ytm.state.players.map(p=>p.id)")

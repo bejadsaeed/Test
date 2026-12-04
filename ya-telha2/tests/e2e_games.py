@@ -73,7 +73,7 @@ with sync_playwright() as p:
     A(pg, "b_cat", "names"); A(pg, "b_cat", "food"); cats6 = pg.evaluate("__ytm.state.bomb.cats.length")
     A(pg, "b_all"); A(pg, "b_shuffle"); A(pg, "b_shuffle")
     st = pg.evaluate("__ytm.state.bomb")
-    ok("bomb settings: rounds/time/mode/cats/all/shuffle", st["rounds"] == 3 and st["time"] == 30 and st["mode"] == "cinematic" and cats6 == 6 and len(st["cats"]) == 8 and st["shuffle"] is True and st["random"] is True, st)
+    ok("bomb settings: rounds/time/mode/cats/all/shuffle", st["rounds"] == 3 and st["time"] == 30 and st["mode"] == "cinematic" and cats6 == 7 and len(st["cats"]) == 9 and st["shuffle"] is True and st["random"] is True, st)
     shot(pg, "23-bomb-settings")
     A(pg, "b_start"); ok("bomb round ready", scr(pg) == "b_ready" and B(pg, "B.round") == 1)
     q0 = B(pg, "B.q.id"); A(pg, "b_skip"); ok("skip changes bomb question", B(pg, "B.q.id") != q0)

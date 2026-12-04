@@ -9,6 +9,7 @@
   if (cf.random === undefined) cf.random = true; if (cf.shuffle === undefined) cf.shuffle = true;
   cf.mode = cf.mode || "tension";
   cf.cats = (cf.cats || ALL.slice()).filter(function (c) { return Y.QS[c]; }); if (!cf.cats.length) cf.cats = ALL.slice();
+  Y.addNewCats(cf);
   var B = null, loop = null;
 
   var ART = '<svg viewBox="0 0 120 120"><defs><radialGradient id="bG" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#6b5a8e"/><stop offset=".45" stop-color="#241a3d"/><stop offset="1" stop-color="#07051a"/></radialGradient></defs><path d="M74 38 C80 22 92 20 98 14" fill="none" stroke="#c9a15a" stroke-width="5" stroke-linecap="round"/><rect x="60" y="30" width="22" height="14" rx="4" transform="rotate(28 71 37)" fill="#3a2d5c"/><circle cx="56" cy="72" r="36" fill="url(#bG)" stroke="#ff4d6d" stroke-width="2.5"/><ellipse cx="42" cy="58" rx="9" ry="5" transform="rotate(-35 42 58)" fill="#ffffff55"/><g class="spark"><path d="M98 14 l4 -10 l2 9 l9 -3 l-7 7 l8 5 l-10 0 l-1 9 l-4 -8 l-8 4 z" fill="#ffcf40"/><circle cx="100" cy="14" r="4" fill="#fff"/></g></svg>';

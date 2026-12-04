@@ -51,6 +51,9 @@ with sync_playwright() as p:
       return {lp,lv,lc:LIAR_CATS.length,tc,tv,tcats:TABOO_CATS.length,bad}})()""")
     ok("liar bank >= 300 pairs, 3 levels, several categories", bank["lp"] >= 300 and min(bank["lv"].values()) >= 50 and bank["lc"] >= 6, bank)
     ok("taboo bank >= 500 cards, 3-5 forbidden words each, 3 levels", bank["tc"] >= 500 and bank["bad"] == 0 and min(bank["tv"].values()) >= 100 and bank["tcats"] >= 10, bank)
+    isl = pg.evaluate("""({a:(QUESTIONS.islamic||[]).length, ac:CATEGORIES.some(c=>c.id==='islamic'), l:(LIAR_Q.islamic||[]).length, lc:LIAR_CATS.some(c=>c.id==='islamic'), t:(TABOO.islamic||[]).length, tc:TABOO_CATS.some(c=>c.id==='islamic'), total:Object.values(QUESTIONS).flat().length})""")
+    ok("Islamic category in auction/bomb, liar and taboo banks", isl["ac"] and isl["lc"] and isl["tc"] and isl["a"] >= 40 and isl["l"] >= 30 and isl["t"] >= 80, isl)
+    ok("v1.3 bank sizes: auction >= 640, liar >= 400, taboo >= 800", isl["total"] >= 640 and bank["lp"] >= 400 and bank["tc"] >= 800, (isl["total"], bank["lp"], bank["tc"]))
     ok("home lists the two new games", pg.locator(".g-liar").count() == 1 and pg.locator(".g-taboo").count() == 1)
     shot(pg, "60-home-5games")
     for g in ("liar", "taboo"):

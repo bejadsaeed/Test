@@ -22,6 +22,14 @@
   S.settings.timer = S.settings.timer || 30;
   S.settings.cats = (S.settings.cats || CATS.map(function (c) { return c.id; })).filter(function (id) { return QS[id]; });
   if (!S.settings.cats.length) S.settings.cats = CATS.map(function (c) { return c.id; });
+  /* categories added in later versions get switched on for players who saved a selection before they existed */
+  var OLD_CATS = ["films", "football", "songs", "food", "places", "names", "general", "misc"];
+  function addNewCats(o) {
+    var seen = o.seenCats || OLD_CATS;
+    CATS.forEach(function (c) { if (seen.indexOf(c.id) < 0 && o.cats.indexOf(c.id) < 0) o.cats.push(c.id); });
+    o.seenCats = CATS.map(function (c) { return c.id; });
+  }
+  addNewCats(S.settings);
   /* IndexedDB mirror of the saved state: Safari on iOS can evict localStorage, IndexedDB of an installed PWA survives better */
   var IDB = {
     open: function (cb) {
@@ -436,7 +444,7 @@
 
   /* ---------- shared API for the other game modules ---------- */
   window.YTM = {
-    S: S, CATS: CATS, QS: QS, AU: AU, C_OK: C_OK, C_GOLD: C_GOLD, $: $,
+    S: S, CATS: CATS, QS: QS, addNewCats: addNewCats, AU: AU, C_OK: C_OK, C_GOLD: C_GOLD, $: $,
     persist: persist, load: load, save: save, show: show, overlay: overlay, closeOverlay: closeOverlay, hasOv: hasOv, toast: toast,
     esc: esc, shuffle: shuffle, av: av, P: P, cat: cat, vib: vib, confetti: confetti, deck: deckFor, pushHist: pushHist,
     cur: function () { return cur; }, players: players, goHome: function () { leaveGame(); home(); },
